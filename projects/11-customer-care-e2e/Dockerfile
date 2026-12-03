@@ -1,7 +1,7 @@
 # Care BFF + MCP servers share one image; docker-compose picks the command per service.
 # Build from the repo root:  docker build -f projects/11-customer-care-e2e/Dockerfile -t care-e2e .
 # Base image pinned by digest (tag kept for readability); Dependabot's docker ecosystem bumps both.
-FROM python:3.13-slim@sha256:bf44cdfcb76cd3b41e879bc058fc37ec5872002ccfde7fcb765e218cde0cd79c
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 LLM_PROVIDER=mock
 # The pinned digest predates Debian 13 fixes for apt (CVE-2026-109518) and zlib (CVE-2026-85091).
 RUN apt-get update \
